@@ -6,6 +6,17 @@ software, no login, no registration, and no internet connection needed.
 It finds printers on your Wi-Fi/network automatically, you pick one, choose a file,
 and click **Print**.
 
+## Download
+
+**[Download the latest version](https://github.com/Krieg13A/PrinterBridge/releases/latest)**
+
+On that page, under **Assets**, choose:
+
+- **Printer-Bridge-apple-silicon.zip** for Macs from late 2020 onward (M1 or newer). **This includes every Mac that can run macOS 27.**
+- **Printer-Bridge-intel.zip** for older Intel Macs.
+
+Then follow the **Install** steps below.
+
 ---
 
 ## Before you start: will it work with your printer?
@@ -28,14 +39,11 @@ Not sure? Try printing a plain `.txt` file first. If readable text comes out, yo
 
 ## Install
 
-1. **Download** the zip that matches your Mac:
-   - **`Printer-Bridge-apple-silicon`** for Macs from late 2020 onward (M1, M2, M3, ...)
-   - **`Printer-Bridge-intel`** for older Macs
+1. **Download** the zip that matches your Mac (see **Download** above).
 
    *Not sure which you have?* Click the Apple menu > **About This Mac**. If it says
    **Chip**, choose Apple Silicon. If it says **Processor**, choose Intel.
-2. **Unzip it.** If you got it from GitHub, you may need to unzip twice (GitHub
-   adds an extra zip around the file). You should end up with **Printer Bridge** (the app).
+2. **Unzip it** by double-clicking the file. You should get an app called **Printer Bridge**.
 3. **Drag Printer Bridge into your Applications folder** (optional but tidy).
 
 ### Opening it the first time
@@ -113,6 +121,7 @@ has no accounts, and collects nothing. It only talks to the printer you select.
 
 - The whole app is one file: `PrinterBridge.py` (Python + Tkinter, standard library only).
 - Run from source with: `python3 PrinterBridge.py`
-- The Mac app is built on GitHub's cloud Macs. Open **Actions > Build Mac app >
-  Run workflow**, then download the zip(s) from **Artifacts**.
+- Releases are built on GitHub's cloud Macs. Open **Actions > Build and release Mac app >
+  Run workflow**, enter a version number (e.g. `v1.0.1`), and the zips appear on the
+  **Releases** page.
 - The build uses [PyInstaller](https://pyinstaller.org). No signing or secrets are involved.
