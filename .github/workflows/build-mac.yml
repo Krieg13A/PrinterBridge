@@ -23,14 +23,14 @@ jobs:
 
       - name: Build app
         run: |
-          APP=$(find . -name printer_app.py -not -path "./.git/*" | head -n 1)
+          APP=$(find . -name PrinterBridge.py -not -path "./.git/*" | head -n 1)
           if [ -z "$APP" ]; then
-            echo "printer_app.py not found in the repository"; exit 1
+            echo "PrinterBridge.py not found in the repository"; exit 1
           fi
           echo "Building from $APP"
           cd "$(dirname "$APP")"
           python -m pip install --upgrade pip pyinstaller
-          pyinstaller --windowed --noconfirm --clean --name "Printer Bridge" printer_app.py
+          pyinstaller --windowed --noconfirm --clean --name "Printer Bridge" PrinterBridge.py
           ditto -c -k --keepParent "dist/Printer Bridge.app" "$GITHUB_WORKSPACE/Printer-Bridge-${{ matrix.label }}.zip"
 
       - uses: actions/upload-artifact@v4
