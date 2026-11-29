@@ -1,7 +1,15 @@
-name: Build Mac app
+name: Build and release Mac app
 
 on:
   workflow_dispatch:
+    inputs:
+      version:
+        description: "Release version (e.g. v1.0.0)"
+        required: true
+        default: "v1.0.0"
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -27,7 +35,6 @@ jobs:
           if [ -z "$APP" ]; then
             echo "PrinterBridge.py not found in the repository"; exit 1
           fi
-          echo "Building from $APP"
           cd "$(dirname "$APP")"
           python -m pip install --upgrade pip pyinstaller
           pyinstaller --windowed --noconfirm --clean --name "Printer Bridge" PrinterBridge.py
@@ -37,3 +44,21 @@ jobs:
         with:
           name: Printer-Bridge-${{ matrix.label }}
           path: Printer-Bridge-${{ matrix.label }}.zip
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: Printer-Bridge-*
+          merge-multiple: true
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${{ inputs.version }}" Printer-Bridge-*.zip \
+            --repo "${{ github.repository }}" \
+            --title "Printer Bridge ${{ inputs.version }}" \
+            --notes "Download the zip for your Mac: **apple-silicon** (M1 or newer, including macOS 27) or **intel** (older Macs). Unzip, then follow the install steps in the README."
