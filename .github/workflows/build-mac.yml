@@ -1,0 +1,33 @@
+name: Build Mac app
+
+on:
+  workflow_dispatch:   # adds a "Run workflow" button in the Actions tab
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-latest        # Apple Silicon Macs (M1 and newer)
+            label: apple-silicon
+          - os: macos-15-intel      # Intel Macs
+            label: intel
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build app
+        run: |
+          python -m pip install --upgrade pip pyinstaller
+          pyinstaller --windowed --noconfirm --clean --name "Printer Bridge" printer_app.py
+          ditto -c -k --keepParent "dist/Printer Bridge.app" "Printer-Bridge-${{ matrix.label }}.zip"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Printer-Bridge-${{ matrix.label }}
+          path: Printer-Bridge-${{ matrix.label }}.zip
